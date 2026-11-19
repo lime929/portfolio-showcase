@@ -6,9 +6,6 @@
   /* fonts */
   --font-one: "Ultra", serif;
   --font-two: "Cedarville Cursive", cursive;
-
-  /* --font-three: "Anybody", sans-serif; */
-  /* --font-three--font-variation-settings: "wdth" 100; */
   --font-four: "Syne", sans-serif;
   --font-five: "Stint Ultra Condensed", sans-serif;
 
@@ -33,8 +30,3 @@ body {
   color: var(--color-dark-grey);
   font-family: var(--font-four);
 }
-
-/* .project-page {
-  transform: scale(0.9);
-  transform-origin: top center;
-} */
