@@ -57,7 +57,12 @@ export default function ProjectTemplate({ project }) {
     { label: "Project Type", value: projectType },
     { label: "Focus", value: focus },
     { label: "Status", value: status },
-  ];
+  ].filter((detail) => detail.value);
+
+  const hasOverview = Boolean(overview?.paragraphs?.length);
+  const hasDevelopment = Boolean(
+    development?.paragraphs?.length || development?.steps?.length,
+  );
 
   return (
     <main
@@ -111,64 +116,82 @@ export default function ProjectTemplate({ project }) {
             {tagline}
           </p>
 
-          <div className="mt-10 flex flex-wrap gap-3">
-            <a
-              href="#overview"
-              className="inline-flex items-center justify-center rounded-full bg-[var(--project-accent)] px-6 py-3 text-sm font-semibold text-[var(--project-on-accent)] transition-colors hover:bg-[var(--project-accent-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--project-accent-hover)]"
-            >
-              Explore the project
-              <FaArrowDownLong aria-hidden="true" className="ml-2" />
-            </a>
-
-            <a
-              href="#development"
-              className="inline-flex items-center justify-center rounded-full border border-white/15 px-6 py-3 text-sm font-medium text-zinc-200 transition-colors hover:border-[var(--project-accent)]/60 hover:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--project-accent-hover)]"
-            >
-              Under the hood
-            </a>
-
-            <a
-              href={links.live}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-full border border-white/15 px-6 py-3 text-sm font-medium text-zinc-200 transition-colors hover:border-[var(--project-accent)]/60 hover:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--project-accent-hover)]"
-            >
-              Live site
-              <FaArrowUpRightFromSquare aria-hidden="true" className="ml-2" />
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-
-            <a
-              href={links.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-full border border-white/15 px-6 py-3 text-sm font-medium text-zinc-200 transition-colors hover:border-[var(--project-accent)]/60 hover:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--project-accent-hover)]"
-            >
-              GitHub
-              <FaArrowUpRightFromSquare aria-hidden="true" className="ml-2" />
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          </div>
-
-          <dl className="mt-16 grid gap-8 border-t border-white/10 pt-8 sm:grid-cols-3">
-            {projectDetails.map((detail) => (
-              <div key={detail.label}>
-                <dt className="text-xs uppercase tracking-[0.2em] text-zinc-500">
-                  {detail.label}
-                </dt>
-
-                <dd
-                  className={`mt-2 text-lg ${
-                    detail.label === "Status"
-                      ? "text-[var(--project-accent-text)]"
-                      : "text-zinc-200"
-                  }`}
+          {(hasOverview || hasDevelopment || links?.live || links?.github) && (
+            <div className="mt-10 flex flex-wrap gap-3">
+              {hasOverview && (
+                <a
+                  href="#overview"
+                  className="inline-flex items-center justify-center rounded-full bg-[var(--project-accent)] px-6 py-3 text-sm font-semibold text-[var(--project-on-accent)] transition-colors hover:bg-[var(--project-accent-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--project-accent-hover)]"
                 >
-                  {detail.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
+                  Explore the project
+                  <FaArrowDownLong aria-hidden="true" className="ml-2" />
+                </a>
+              )}
+
+              {hasDevelopment && (
+                <a
+                  href="#development"
+                  className="inline-flex items-center justify-center rounded-full border border-white/15 px-6 py-3 text-sm font-medium text-zinc-200 transition-colors hover:border-[var(--project-accent)]/60 hover:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--project-accent-hover)]"
+                >
+                  Under the hood
+                </a>
+              )}
+
+              {links?.live && (
+                <a
+                  href={links.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center rounded-full border border-white/15 px-6 py-3 text-sm font-medium text-zinc-200 transition-colors hover:border-[var(--project-accent)]/60 hover:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--project-accent-hover)]"
+                >
+                  Live site
+                  <FaArrowUpRightFromSquare
+                    aria-hidden="true"
+                    className="ml-2"
+                  />
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              )}
+
+              {links?.github && (
+                <a
+                  href={links.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center rounded-full border border-white/15 px-6 py-3 text-sm font-medium text-zinc-200 transition-colors hover:border-[var(--project-accent)]/60 hover:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--project-accent-hover)]"
+                >
+                  GitHub
+                  <FaArrowUpRightFromSquare
+                    aria-hidden="true"
+                    className="ml-2"
+                  />
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              )}
+            </div>
+          )}
+
+          {projectDetails.length > 0 && (
+            <dl className="mt-16 grid gap-8 border-t border-white/10 pt-8 sm:grid-cols-3">
+              {projectDetails.map((detail) => (
+                <div key={detail.label}>
+                  <dt className="text-xs uppercase tracking-[0.2em] text-zinc-500">
+                    {detail.label}
+                  </dt>
+
+                  <dd
+                    className={`mt-2 text-lg ${
+                      detail.label === "Status"
+                        ? "text-[var(--project-accent-text)]"
+                        : "text-zinc-200"
+                    }`}
+                  >
+                    {detail.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          )}
         </div>
       </header>
 
