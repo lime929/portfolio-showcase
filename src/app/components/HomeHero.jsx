@@ -28,10 +28,13 @@ return (
           </div>
           
       </div>
-    <div className="group flex items-center justify-center gap-2 text-dark-grey pt-10 md:pt-20 lg:pt-20">
-  <p className="text-2xl group-hover:italic ">Interested? Take a look!</p>
-  <FaArrowTurnDown className="transition-transform duration-200 ease-out group-hover:translate-y-1" />
-</div>
+    <a
+      href="#projects"
+      className="group flex items-center justify-center gap-2 pt-10 text-dark-grey md:pt-20 lg:pt-20"
+    >
+      <span className="text-2xl group-hover:italic">Interested? Take a look!</span>
+      <FaArrowTurnDown className="transition-transform duration-200 ease-out group-hover:translate-y-1" />
+    </a>
        
     </div>
    

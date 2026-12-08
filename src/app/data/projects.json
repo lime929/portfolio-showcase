@@ -5,12 +5,14 @@
     "accentHover": "#ddb0bf",
     "accentText": "#e0bac7",
     "onAccent": "#171014"},
-    "image": "/images/projects/white-rabbit-co.png",
+    "imagePage": "/images/projects/white-rabbit-co-page.png",
+    "imageCard": "/images/projects/white-rabbit-co-card.png",
     "alt": "White Rabbit Co. product page",
     "slug": "white-rabbit-co",
+    "redirect": "/projects/project-one",
     "title": "White Rabbit Co.",
     "category": "Frontend Development",
-    "origin": "Course project ⟶ Portfolio piece",
+    "origin": "Course project → Portfolio piece",
     "tagline": "A gothic-inspired fashion ecommerce website combining a responsive product catalog with a creative alternative fashion identity.",
     "projectType": "Clothing storefront",
     "focus": "Responsive UI & product browsing",
@@ -132,12 +134,14 @@
     "accentText": "#B8CFCE",
     "onAccent": "#333446"
   },
-  "image": "/images/projects/localSounds.png",
+  "imagePage": "/images/projects/localSounds-page.png",
+  "imageCard": "/images/projects/localSounds-card.png",
   "alt": "Local Sounds Home Page",
   "slug": "local-sounds",
+  "redirect": "/projects/project-two",
   "title": "Local Sounds",
   "category": "Frontend Development",
-  "origin": "Course project ⟶ Portfolio piece",
+  "origin": "Course project → Portfolio piece",
   "tagline": "A Chicago music discovery website highlighting local artists, live events, and music shops across the city.",
   "projectType": "Local music discovery platform",
   "focus": "Responsive UI & local music discovery",
@@ -148,7 +152,8 @@
     "JavaScript",
     "React Router",
     "CSS",
-    "HTML"
+    "HTML",
+    "Node.js"
   ],
   "overview": {
     "title": "A guide to the sounds and scenes of Chicago.",
@@ -259,9 +264,11 @@
     "accentText": "#D4E3B7",
     "onAccent": "#2D3324"
   },
-  "image": "/images/projects/spellbound-books.png",
+  "imagePage": "/images/projects/spellbound-books-page.png",
+  "imageCard": "/images/projects/spellbound-books-card.png",
   "alt": "Spellbound Books Community Page",
   "slug": "spellbound-books",
+  "redirect": "/projects/project-three",
   "title": "Spellbound Books",
   "category": "Full-Stack Web Development",
   "origin": "Course project ⟶ Portfolio piece",
@@ -388,9 +395,11 @@
       "accentText": "#F2EBD8",
       "onAccent": "#1E211B"
     },
-    "image": "/images/projects/voces-del-viento.png",
+    "imagePage": "/images/projects/voces-del-viento-page.png",
+    "imageCard": "/images/projects/voces-del-viento-card.jpeg",
     "alt": "Voces del Viento tour page",
     "slug": "voces-del-viento",
+    "redirect": "/projects/project-four",
     "title": "Voces del Viento",
     "category": "Frontend Development",
     "origin": "Course project ⟶ Portfolio piece",
@@ -516,9 +525,11 @@
       "accentText": "#b9d8dc",
       "onAccent": "#0f0e0e"
     },
-    "image": "/images/projects/screamFlix.png",
+    "imagePage": "/images/projects/screamFlix-page.png",
+    "imageCard": "/images/projects/screamFlix-card.png",
     "alt": "ScreamFlix horror movie theater banner",
     "slug": "screamFlix",
+    "redirect": "/projects/project-five",
     "title": "ScreamFlix",
     "category": "Frontend Development",
     "origin": "Course project ⟶ Portfolio piece",
@@ -538,9 +549,9 @@
     "overview": {
       "title": "A home for horror fans and curious newcomers.",
       "paragraphs": [
-        "ScreamFlix is a horror movie discovery project created for a 300 level course and further developed as a portfolio piece. It brings a curated film catalog together with movie details, picks from selected decades, reviews, and a place for visitors to recommend films.",
+        "ScreamFlix is a horror movie discovery project created for a college level course and further developed as a portfolio piece. It brings a curated film catalog together with movie details, picks from selected decades, reviews, and a place for visitors to recommend films.",
         "The interface uses a dark theater-inspired palette with deep red and teal accents, cinematic imagery, and responsive layouts. Shared navigation and movie cards connect the site's pages into a consistent browsing experience.",
-        "The project focuses on frontend routing, reusable React components, and JSON-driven movie content. Reviews and recommendations are interactive prototypes; they are held in client-side state and are not saved to a server."
+        "The project focuses on frontend routing, reusable React components, and JSON driven movie content. Reviews and recommendations are interactive prototypes; they are held in client side state and are not saved to a server."
       ]
     },
     "goal": {

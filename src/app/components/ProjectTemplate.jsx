@@ -32,7 +32,7 @@ export default function ProjectTemplate({ project }) {
   // passing in all of the components and data from the project object to render the project page
   const {
     theme,
-    image,
+    imagePage,
     alt,
     title,
     category,
@@ -75,14 +75,14 @@ export default function ProjectTemplate({ project }) {
       className="min-h-screen bg-dark-grey text-zinc-200 selection:bg-[var(--project-accent)] selection:text-[var(--project-on-accent)]"
     >
       {/* Hero */}
-      <header className="relative isolate overflow-hidden border-b border-white/10">
+      <header className="relative isolate overflow-hidden border-b border-white/10 ">
         {/* decorative light effect */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-32 -top-32 h-[480px] w-[480px] rounded-full bg-[var(--project-accent)]/35 blur-2xl"
         />
 
-        <div className="relative mx-auto max-w-[84rem] px-6 py-20 sm:px-8 sm:py-28 lg:py-32">
+        <div className="relative mx-auto max-w-[84rem] px-6 py-20 sm:px-8 sm:py-28 lg:py-32 zoom-95">
           <div className="mb-12">
             <BackButton />
           </div>
@@ -104,12 +104,12 @@ export default function ProjectTemplate({ project }) {
           </h1>
 
           <Image
-            src={image}
+            src={imagePage}
             alt={alt}
             width={1200}
             height={600}
             priority
-            className="h-auto w-full max-w-[84rem]"
+            className="h-auto w-full max-w-[70rem]"
           />
 
           <p className="mt-8 max-w-2xl text-lg leading-8 text-zinc-300 sm:text-xl sm:leading-9">
